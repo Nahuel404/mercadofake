@@ -1,0 +1,35 @@
+{
+  "name": "@mercadofake/web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro check && astro build",
+    "preview": "astro preview",
+    "typecheck": "astro check"
+  },
+  "dependencies": {
+    "@astrojs/react": "^4.2.0",
+    "@fontsource-variable/inter": "^5.1.1",
+    "@mercadofake/hardware-database": "workspace:*",
+    "@mercadofake/marketplace-adapters": "workspace:*",
+    "@mercadofake/risk-engine": "workspace:*",
+    "@mercadofake/shared-types": "workspace:*",
+    "@mercadofake/url-parser": "workspace:*",
+    "@tailwindcss/vite": "^4.0.0",
+    "astro": "^5.1.0",
+    "jspdf": "^2.5.2",
+    "lucide-react": "^0.468.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "tailwindcss": "^4.0.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typescript": "^5.7.2"
+  }
+}

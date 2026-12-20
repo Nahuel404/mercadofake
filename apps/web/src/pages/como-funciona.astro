@@ -1,0 +1,35 @@
+---
+import Base from "../layouts/Base.astro";
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+---
+<Base title="Cómo funciona — MercadoFake">
+  <article class="mx-auto max-w-3xl px-4 pt-8 prose-mf">
+    <h1 class="text-2xl font-bold">Cómo funciona</h1>
+    <ol>
+      <li><strong>Identificación.</strong> Se interpreta el enlace y se separan el ID de la publicación (oferta), el producto de catálogo y los parámetros <code>wid</code>, <code>item_id</code> y <code>pdp_filters</code>. Se analiza siempre la oferta del vendedor del enlace. Si el enlace apunta solo al producto de catálogo, se te pide elegir la oferta: nunca se sustituye en silencio.</li>
+      <li><strong>Datos oficiales.</strong> Nuestro backend consulta la API oficial de Mercado Libre con credenciales propias (publicación, descripción, vendedor, ficha de catálogo y ofertas del mismo producto). No se hace scraping ni se evaden CAPTCHAs o bloqueos.</li>
+      <li><strong>Coherencia.</strong> Se contrastan marca, modelo, memoria y tipo de memoria con una base de conocimiento de especificaciones oficiales de NVIDIA, AMD e Intel.</li>
+      <li><strong>Vendedor.</strong> Reputación, reclamos, cancelaciones, antigüedad y estado de la cuenta, según las métricas que publica Mercado Libre.</li>
+      <li><strong>Precio.</strong> Se compara con la mediana robusta de ofertas equivalentes.</li>
+      <li><strong>Contenido y patrones.</strong> Pedidos de pago por fuera, cajas vacías, condición contradictoria, títulos con varios modelos y anomalías del catálogo.</li>
+      <li><strong>Resultado.</strong> El motor calcula el índice de riesgo y la cobertura en tu navegador y te muestra cada punto con su evidencia. Ver la <a href={`${base}/metodologia/`}>metodología</a>.</li>
+    </ol>
+
+    <h2>Análisis manual</h2>
+    <p>Si la publicación no se puede consultar automáticamente (por ejemplo, si el backend no está disponible), podés transcribir los datos y ejecutar el mismo motor de reglas. El resultado indica claramente que los datos no fueron verificados.</p>
+
+    <h2>Privacidad</h2>
+    <ul>
+      <li>No hay registro ni inicio de sesión.</li>
+      <li>El historial se guarda solo en tu navegador (localStorage) y lo podés borrar cuando quieras.</li>
+      <li>El backend no guarda tus consultas; solo mantiene una caché temporal de datos públicos de la publicación para no repetir pedidos a la API.</li>
+    </ul>
+
+    <h2>Limitaciones</h2>
+    <ul>
+      <li>Por ahora el análisis técnico cubre placas de video desktop. Otras categorías dan “información insuficiente”.</li>
+      <li>La comparación de precios solo está disponible para publicaciones asociadas a un producto de catálogo con suficientes ofertas.</li>
+      <li>Un índice bajo no garantiza que una operación sea segura, y uno alto no prueba que exista fraude.</li>
+    </ul>
+  </article>
+</Base>

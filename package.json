@@ -1,0 +1,33 @@
+{
+  "name": "mercadofake",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Herramienta open source que estima el riesgo de fraude de publicaciones de Mercado Libre Argentina. Proyecto independiente, sin afiliaci\u00f3n con Mercado Libre.",
+  "license": "MIT",
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "pnpm --filter @mercadofake/web build",
+    "dev": "pnpm --filter @mercadofake/web dev",
+    "dev:api": "pnpm --filter @mercadofake/api dev",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "typecheck": "pnpm -r run typecheck",
+    "test:e2e:build": "PUBLIC_API_URL=https://api.mercadofake.test pnpm --filter @mercadofake/web build"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "workerd",
+      "sharp"
+    ]
+  }
+}

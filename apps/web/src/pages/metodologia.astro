@@ -1,0 +1,96 @@
+---
+import Base from "../layouts/Base.astro";
+import { RULE_DEFINITIONS, DEFAULT_CONFIG, CATEGORY_LABELS, ENGINE_VERSION } from "@mercadofake/risk-engine";
+import { GPU_MODELS, HARDWARE_DB_VERSION, describeVariants } from "@mercadofake/hardware-database";
+
+const rules = Object.entries(RULE_DEFINITIONS).map(([id, r]) => ({ id, ...r }));
+const cats = Object.keys(CATEGORY_LABELS);
+const sev: Record<string, string> = { low: "Baja", medium: "Media", high: "Alta", critical: "Crítica" };
+const families = [...new Set(GPU_MODELS.map((m) => m.family))];
+---
+<Base title="Metodología — MercadoFake">
+  <article class="mx-auto max-w-3xl px-4 pt-8 prose-mf">
+    <h1 class="text-2xl font-bold">Metodología</h1>
+    <p>Motor de reglas v{ENGINE_VERSION} · configuración v{DEFAULT_CONFIG.version} · base de hardware v{HARDWARE_DB_VERSION}. Esta página se genera a partir de la misma configuración que usa el motor, así que siempre refleja los pesos vigentes.</p>
+
+    <h2>Dos métricas independientes</h2>
+    <ul>
+      <li><strong>Índice de riesgo (0–100%)</strong>: puntos de riesgo de las verificaciones realizadas ÷ peso total de esas verificaciones × 100.</li>
+      <li><strong>Cobertura (0–100%)</strong>: peso de las verificaciones realizadas ÷ peso de las verificaciones aplicables × 100.</li>
+    </ul>
+    <p>Las verificaciones que no se pueden realizar por falta de datos (<code>UNKNOWN</code>) no suman riesgo ni seguridad: solo bajan la cobertura. Así, la ausencia de datos nunca se convierte en una señal de seguridad. Las que no corresponden al producto (<code>NOT_APPLICABLE</code>, por ejemplo especificaciones de placas desktop en una notebook) se excluyen de ambos cálculos.</p>
+    <p>Si la cobertura es menor a {DEFAULT_CONFIG.coverageThreshold}%, se muestra <strong>“Información insuficiente”</strong> en lugar de un número, aunque igual se listan las alertas individuales.</p>
+    <p>Estados posibles de cada regla: <code>PASS</code> (correcto, 0 puntos), <code>WARNING</code> ({DEFAULT_CONFIG.warningFactor * 100}% del peso salvo que la regla indique otro factor), <code>FAIL</code> (100% del peso), <code>UNKNOWN</code> y <code>NOT_APPLICABLE</code>.</p>
+    <p>Ciertas alertas críticas con evidencia de la propia publicación fijan un piso al índice: {Object.entries(DEFAULT_CONFIG.floors).map(([k, v]) => `${RULE_DEFINITIONS[k as keyof typeof RULE_DEFINITIONS].name} (${v}%)`).join(", ")}. Así, una placa “RTX 5070” con 1 GB DDR3 no queda diluida por un vendedor con buena reputación.</p>
+
+    <h2>Clasificación</h2>
+    <table>
+      <thead><tr><th>Índice</th><th>Nivel</th></tr></thead>
+      <tbody>
+        <tr><td>0–19</td><td>Riesgo bajo</td></tr>
+        <tr><td>20–39</td><td>Riesgo moderado</td></tr>
+        <tr><td>40–59</td><td>Riesgo considerable</td></tr>
+        <tr><td>60–79</td><td>Riesgo alto</td></tr>
+        <tr><td>80–100</td><td>Riesgo crítico</td></tr>
+      </tbody>
+    </table>
+    <p><strong>El índice es heurístico y no representa una probabilidad estadística de fraude.</strong> Los pesos y umbrales son iniciales y están preparados para recalibrarse con datos reales etiquetados (<code>packages/risk-engine/src/config.ts</code>).</p>
+
+    <h2>Reglas y pesos</h2>
+    {cats.map((c) => {
+      const rs = rules.filter((r) => r.category === c);
+      const total = rs.reduce((a, r) => a + r.weight, 0);
+      return (
+        <>
+          <h3>{CATEGORY_LABELS[c]} — {total} puntos</h3>
+          <table>
+            <thead><tr><th>ID</th><th>Regla</th><th>Peso</th><th>Severidad</th></tr></thead>
+            <tbody>
+              {rs.map((r) => (
+                <tr><td><code>{r.id}</code></td><td><strong>{r.name}</strong><br /><span class="text-mf-muted">{r.description}</span></td><td>{r.weight}</td><td>{sev[r.severity]}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </>
+      );
+    })}
+
+    <h2>Precio</h2>
+    <p>Se compara contra las ofertas de otros vendedores en el <strong>mismo producto de catálogo</strong> (misma ficha: mismo modelo, capacidad y variante), filtrando por moneda, condición y operación nacional/internacional, y excluyendo la publicación analizada. Se eliminan atípicos con cercas de Tukey (Q1 − {DEFAULT_CONFIG.price.iqrMultiplier}×IQR, Q3 + {DEFAULT_CONFIG.price.iqrMultiplier}×IQR) y se usa la mediana. Hacen falta al menos {DEFAULT_CONFIG.price.minSamples} ofertas; si no, la comparación figura como no disponible. Los tramos son mutuamente excluyentes:</p>
+    <table>
+      <thead><tr><th>Por debajo de la mediana</th><th>Puntos</th></tr></thead>
+      <tbody>
+        {[...DEFAULT_CONFIG.price.tiers].reverse().map((t) => (
+          <tr><td>{Math.round(t.minBelow * 100)}%{Number.isFinite(t.maxBelow) ? ` a ${Math.round(t.maxBelow * 100)}%` : " o más"}</td><td>{t.points}</td></tr>
+        ))}
+      </tbody>
+    </table>
+    <p>No se usan precios históricos ni valores cargados a mano como referencia actual.</p>
+
+    <h2>Lo que no se penaliza</h2>
+    <ul>
+      <li>País de origen, nacionalidad o compra internacional.</li>
+      <li>Nombre alfanumérico del vendedor.</li>
+      <li>Ausencia de información (queda como “sin verificar”).</li>
+      <li>Uso de fotografías oficiales.</li>
+      <li>Falta de ventas por sí sola (solo cuenta combinada con una cuenta muy reciente).</li>
+    </ul>
+
+    <h2>Datos del catálogo compartido</h2>
+    <p>En las publicaciones de catálogo, parte de la ficha técnica la provee Mercado Libre y no el vendedor. Cuando una contradicción proviene solo de esa ficha, se informa como advertencia (no como falla del vendedor) y no se cuenta dos veces.</p>
+
+    <h2>Base de conocimiento de hardware</h2>
+    <p>Familias cubiertas: {families.join(", ")}. Solo modelos desktop; notebooks, PCs completas y accesorios se detectan y quedan fuera de las reglas técnicas para evitar falsos positivos. Cada entrada tiene la URL de la fuente oficial y su estado de verificación.</p>
+    <details>
+      <summary class="text-mf-blue cursor-pointer">Ver los {GPU_MODELS.length} modelos</summary>
+      <table>
+        <thead><tr><th>Modelo</th><th>Arquitectura</th><th>Memoria válida</th></tr></thead>
+        <tbody>
+          {GPU_MODELS.map((m) => (
+            <tr><td>{m.name}</td><td>{m.architecture}</td><td>{describeVariants(m)}</td></tr>
+          ))}
+        </tbody>
+      </table>
+    </details>
+  </article>
+</Base>

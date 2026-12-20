@@ -1,0 +1,10 @@
+---
+import Base from "../layouts/Base.astro";
+import HistoryView from "../components/HistoryView.tsx";
+---
+<Base title="Historial — MercadoFake">
+  <div class="mx-auto max-w-3xl px-4 pt-8">
+    <h1 class="text-2xl font-bold mb-4">Historial de análisis</h1>
+    <HistoryView client:load />
+  </div>
+</Base>

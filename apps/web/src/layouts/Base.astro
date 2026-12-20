@@ -1,0 +1,79 @@
+---
+import "../styles/global.css";
+interface Props {
+  title?: string;
+  description?: string;
+}
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const {
+  title = "MercadoFake — ¿Es segura esta publicación?",
+  description = "Herramienta gratuita y de código abierto que estima el riesgo de fraude de publicaciones de placas de video en Mercado Libre Argentina. Proyecto independiente, no afiliado a Mercado Libre.",
+} = Astro.props;
+const ogImage = new URL(`${base}/og-image.png`, Astro.site).toString();
+const canonical = new URL(Astro.url.pathname, Astro.site).toString();
+const nav = [
+  { href: `${base}/como-funciona/`, label: "Cómo funciona" },
+  { href: `${base}/metodologia/`, label: "Metodología" },
+  { href: `${base}/historial/`, label: "Historial" },
+];
+---
+<!doctype html>
+<html lang="es-AR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml" />
+    <link rel="icon" href={`${base}/favicon.ico`} sizes="any" />
+    <link rel="apple-touch-icon" href={`${base}/apple-touch-icon.png`} />
+    <meta name="theme-color" content="#FFE600" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content="es_AR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+  </head>
+  <body class="min-h-screen flex flex-col font-sans">
+    <header class="bg-mf-yellow">
+      <div class="mx-auto max-w-5xl px-4 py-3 flex items-center gap-4">
+        <a href={`${base}/`} class="shrink-0" aria-label="MercadoFake, inicio">
+          <img src={`${base}/logo-horizontal.svg`} alt="MercadoFake" width="170" height="31" class="h-7 w-auto sm:h-8" />
+        </a>
+        <nav class="ml-auto flex items-center gap-1 text-sm" aria-label="Principal">
+          {nav.map((n) => (
+            <a href={n.href} class="hidden sm:inline-block rounded px-2.5 py-1.5 text-mf-text/80 hover:text-mf-text hover:bg-black/5">{n.label}</a>
+          ))}
+          <a href="https://github.com/Nahuel404/mercadofake" class="inline-flex items-center gap-1.5 rounded px-2.5 py-1.5 text-mf-text/80 hover:text-mf-text hover:bg-black/5" rel="noopener">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+            <span class="hidden sm:inline">GitHub</span>
+          </a>
+        </nav>
+      </div>
+      <nav class="sm:hidden mx-auto max-w-5xl px-4 pb-2 flex gap-1 text-sm" aria-label="Secciones">
+        {nav.map((n) => <a href={n.href} class="rounded px-2 py-1 text-mf-text/80 hover:bg-black/5">{n.label}</a>)}
+      </nav>
+    </header>
+    <main class="flex-1">
+      <slot />
+    </main>
+    <footer class="mt-12 bg-white border-t border-black/5">
+      <div class="mx-auto max-w-5xl px-4 py-8 text-sm text-mf-muted space-y-3">
+        <p class="max-w-3xl" data-testid="disclaimer">
+          MercadoFake es un proyecto independiente de código abierto.
+          No está afiliado, patrocinado ni respaldado por Mercado Libre.
+          Los resultados constituyen estimaciones de riesgo y no
+          determinan la existencia de fraude.
+        </p>
+        <p class="flex flex-wrap gap-x-4 gap-y-1">
+          <a class="hover:underline" href={`${base}/metodologia/`}>Metodología</a>
+          <a class="hover:underline" href={`${base}/como-funciona/`}>Cómo funciona</a>
+          <a class="hover:underline" href="https://github.com/Nahuel404/mercadofake" rel="noopener">Código fuente (MIT)</a>
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

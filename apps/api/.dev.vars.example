@@ -1,0 +1,6 @@
+# Copiar a .dev.vars para desarrollo local (wrangler dev). Nunca commitear .dev.vars.
+ML_CLIENT_ID=
+ML_CLIENT_SECRET=
+ML_REFRESH_TOKEN=
+# Alternativa para pruebas: un access token temporal (expira en 6 horas)
+# ML_ACCESS_TOKEN=

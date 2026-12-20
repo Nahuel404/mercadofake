@@ -1,0 +1,31 @@
+---
+import Base from "../layouts/Base.astro";
+import Analyzer from "../components/Analyzer.tsx";
+---
+<Base>
+  <section class="bg-mf-yellow pb-24 -mb-20">
+    <div class="mx-auto max-w-3xl px-4 pt-8 sm:pt-12 text-center">
+      <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-mf-navy">¿Es segura esta publicación?</h1>
+      <p class="mt-3 text-base sm:text-lg text-mf-text/80">
+        Pegá el enlace de una placa de video de Mercado Libre Argentina y obtené un índice de riesgo explicable, con la evidencia de cada alerta.
+      </p>
+    </div>
+  </section>
+  <div class="mx-auto max-w-3xl px-4 relative">
+    <Analyzer client:load />
+    <div class="mt-8 grid gap-3 sm:grid-cols-3 text-sm">
+      <div class="card p-4">
+        <div class="font-semibold">Evidencia verificable</div>
+        <p class="mt-1 text-mf-muted">Cada alerta muestra el dato publicado, el esperado y su fuente.</p>
+      </div>
+      <div class="card p-4">
+        <div class="font-semibold">Sin datos inventados</div>
+        <p class="mt-1 text-mf-muted">Lo que no se puede verificar queda marcado como “sin verificar”, no como seguro.</p>
+      </div>
+      <div class="card p-4">
+        <div class="font-semibold">Sin registro</div>
+        <p class="mt-1 text-mf-muted">El historial queda solo en tu navegador. Código abierto y auditable.</p>
+      </div>
+    </div>
+  </div>
+</Base>

@@ -1,0 +1,21 @@
+# Backend de MercadoFake en Cloudflare Workers.
+# Secretos (NO van en este archivo): ver apps/api/.dev.vars.example y README.
+#   wrangler secret put ML_CLIENT_ID
+#   wrangler secret put ML_CLIENT_SECRET
+#   wrangler secret put ML_REFRESH_TOKEN
+name = "mercadofake-api"
+main = "src/index.ts"
+compatibility_date = "2025-12-01"
+workers_dev = true
+
+[vars]
+ALLOWED_ORIGINS = "https://nahuel404.github.io,http://localhost:4321"
+CACHE_TTL_SECONDS = "600"
+RATE_LIMIT_PER_MINUTE = "10"
+
+# KV para guardar el token de acceso, el refresh token rotado, la caché y el rate limiting.
+# Crealo con:  pnpm --filter @mercadofake/api exec wrangler kv namespace create CACHE
+# y reemplazá el id. Sin KV el Worker funciona, pero el refresh token rotado no persiste entre instancias.
+# [[kv_namespaces]]
+# binding = "CACHE"
+# id = "REEMPLAZAR_CON_EL_ID_DEL_NAMESPACE"

@@ -1,0 +1,21 @@
+{
+  "name": "@mercadofake/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@mercadofake/marketplace-adapters": "workspace:*",
+    "@mercadofake/shared-types": "workspace:*",
+    "@mercadofake/url-parser": "workspace:*"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20241205.0",
+    "wrangler": "^4.0.0"
+  }
+}
