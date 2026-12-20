@@ -118,6 +118,14 @@ Para despliegue automático, cargá en GitHub los secretos `CLOUDFLARE_API_TOKEN
 - Las especificaciones de hardware están en estado `compiled` hasta su verificación manual.
 - Un índice bajo no garantiza una compra segura, y uno alto no prueba un fraude.
 
-## Licencia
+## Licencia y atribución
 
-[MIT](LICENSE). Los logotipos de MercadoFake son originales del proyecto. Mercado Libre es una marca de sus respectivos titulares y se menciona solo con fines descriptivos.
+Copyright 2026 [Nahuel](https://github.com/Nahuel404). Distribuido bajo la [Licencia Apache 2.0](LICENSE).
+
+Podés usar, modificar y redistribuir el código, también con fines comerciales, siempre que:
+
+- incluyas una copia de la licencia;
+- **conserves el archivo [NOTICE](NOTICE) con la atribución al autor original** en toda redistribución o proyecto derivado;
+- indiques los archivos que modificaste.
+
+Los logotipos de MercadoFake son obra original del proyecto. Mercado Libre es una marca de sus respectivos titulares y se menciona solo con fines descriptivos.
